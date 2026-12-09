@@ -56,8 +56,8 @@
         "https://github.com/absid10",
         "https://linkedin.com/in/absid10"
       ],
-      "jobTitle": "Software Developer",
-      "knowsAbout": ["Python", "Full-Stack Development", "React", "FastAPI", "SQL", "QA Automation"]
+      "jobTitle": "Software Engineer",
+      "knowsAbout": ["Python", "Django", "FastAPI", "React", "TypeScript", "SQL", "QA Automation"]
     }
     </script>
     <!-- Custom Overrides -->
@@ -222,6 +222,350 @@
         opacity: 1 !important;
       }
 
+      /* ===== Experience Grouped LinkedIn-Style Timeline (Sleek Editorial) ===== */
+      .exp-timeline-wrap,
+      .exp-education-wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .exp-timeline-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .exp-card {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.022) 0%, rgba(255, 255, 255, 0.006) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 8px;
+        padding: 26px 30px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        transition: border-color 0.25s ease, background 0.25s ease;
+      }
+      .exp-card:hover {
+        border-color: rgba(255, 255, 255, 0.22);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0%, rgba(255, 255, 255, 0.01) 100%);
+      }
+      .exp-card.is-current {
+        border-color: rgba(255, 255, 255, 0.14);
+      }
+      .exp-card.is-current:hover {
+        border-color: rgba(232, 85, 58, 0.45);
+      }
+      .exp-company-header {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .exp-logo-wrap {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .exp-logo-wrap img {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .exp-logo-initial {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: rgba(255, 255, 255, 0.14);
+        color: #ffffff;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 0.9rem;
+        letter-spacing: 0.04em;
+      }
+      .exp-company-meta {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px 16px;
+      }
+      .exp-company-title-group {
+        min-width: 0;
+      }
+      .exp-company-name-row {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .exp-company-name {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.18rem;
+        font-weight: 600;
+        color: #ffffff;
+        line-height: 1.25;
+        margin: 0;
+        letter-spacing: -0.015em;
+      }
+      .exp-company-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        color: rgba(255, 255, 255, 0.45);
+        font-family: 'Inter', sans-serif;
+        font-size: 0.78rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+      .exp-company-link:hover {
+        color: var(--accent);
+      }
+      .exp-company-tenure {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.84rem;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        color: rgba(255, 255, 255, 0.55);
+        white-space: nowrap;
+        line-height: 1.3;
+      }
+      .exp-card.is-current .exp-company-tenure {
+        color: rgba(255, 255, 255, 0.82);
+      }
+      .exp-live-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #34D399;
+        flex-shrink: 0;
+      }
+
+      /* Multi-role grouped timeline: 1px hairline + dot centered directly under the 40px logo */
+      .exp-roles-timeline {
+        position: relative;
+        margin-top: 18px;
+        padding-left: 58px;
+      }
+      .exp-role-item {
+        position: relative;
+        padding-bottom: 22px;
+      }
+      .exp-role-item:last-child {
+        padding-bottom: 0;
+      }
+      .exp-role-item::before {
+        content: '';
+        position: absolute;
+        left: -38px;
+        top: 7px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        transform: translateX(-50%);
+        background: #06080a;
+        border: 1.5px solid rgba(255, 255, 255, 0.45);
+        z-index: 2;
+      }
+      .exp-role-item.is-current::before {
+        width: 8px;
+        height: 8px;
+        top: 6px;
+        background: var(--accent);
+        border: none;
+      }
+      .exp-role-item:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        left: -38px;
+        top: 18px;
+        bottom: -2px;
+        width: 1px;
+        transform: translateX(-50%);
+        background: rgba(255, 255, 255, 0.14);
+        z-index: 1;
+      }
+
+      /* Single-role card: same sleek card & typography, without nested vertical timeline */
+      .exp-single-role {
+        margin-top: 16px;
+        padding-left: 58px;
+      }
+
+      .exp-role-title-row {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 4px 8px;
+      }
+      .exp-role-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.03rem;
+        font-weight: 600;
+        color: #ffffff;
+        line-height: 1.35;
+        margin: 0;
+        letter-spacing: -0.01em;
+      }
+      .exp-role-sep {
+        color: rgba(255, 255, 255, 0.3);
+        font-size: 0.85rem;
+      }
+      .exp-emp-type {
+        font-family: 'Inter', sans-serif;
+        font-size: 0.84rem;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.52);
+        line-height: 1.35;
+      }
+      .exp-role-meta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px 8px;
+        margin-top: 4px;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.82rem;
+        font-variant-numeric: tabular-nums;
+        color: rgba(255, 255, 255, 0.45);
+        line-height: 1.45;
+      }
+      .exp-meta-item {
+        display: inline-block;
+      }
+      .exp-meta-sep {
+        color: rgba(255, 255, 255, 0.28);
+      }
+      .exp-bullets {
+        margin: 10px 0 0 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .exp-bullets li {
+        position: relative;
+        padding-left: 16px;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.91rem;
+        color: rgba(255, 255, 255, 0.72);
+        line-height: 1.6;
+      }
+      .exp-bullets li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.78em;
+        width: 7px;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.35);
+      }
+
+      .exp-education-wrap {
+        margin-top: 52px;
+      }
+      .exp-subsection-heading {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.76rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: rgba(255, 255, 255, 0.48);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .exp-subsection-heading::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      @media (max-width: 767px) {
+        .exp-card {
+          padding: 20px 20px;
+        }
+        .exp-company-name {
+          font-size: 1.08rem;
+        }
+        .exp-education-wrap .feature-three-item {
+          flex-wrap: wrap !important;
+          gap: 8px 16px !important;
+        }
+        .exp-education-wrap .feature-three-left {
+          flex-wrap: wrap !important;
+          gap: 10px 16px !important;
+        }
+        .exp-education-wrap .text-end {
+          text-align: left !important;
+          margin-left: 0 !important;
+        }
+      }
+
+      @media (max-width: 575px) {
+        .exp-card {
+          padding: 18px 16px;
+        }
+        .exp-company-header {
+          align-items: flex-start;
+          gap: 12px;
+          padding-bottom: 14px;
+        }
+        .exp-logo-wrap {
+          width: 36px;
+          height: 36px;
+          border-radius: 7px;
+        }
+        .exp-company-meta {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 4px;
+        }
+        .exp-company-tenure {
+          font-size: 0.78rem;
+        }
+        .exp-roles-timeline {
+          margin-top: 16px;
+          padding-left: 38px;
+        }
+        .exp-role-item::before,
+        .exp-role-item:not(:last-child)::after {
+          left: -20px;
+        }
+        .exp-role-item::before {
+          top: 7px;
+        }
+        .exp-role-item:not(:last-child)::after {
+          top: 18px;
+        }
+        .exp-single-role {
+          margin-top: 14px;
+          padding-left: 0;
+        }
+        .exp-role-title {
+          font-size: 0.98rem;
+        }
+        .exp-emp-type {
+          font-size: 0.8rem;
+        }
+        .exp-role-meta {
+          font-size: 0.78rem;
+        }
+        .exp-bullets li {
+          font-size: 0.87rem;
+          line-height: 1.56;
+        }
+      }
+
       /* ===== Contact Section Social Badges (Orange Styling) ===== */
       .contact-social-badge {
         display: inline-flex !important;
@@ -296,46 +640,45 @@
         background-clip: text;
       }
 
-      /* ===== Tech Stack Logo Pills (Animated & Crisp) ===== */
+      /* ===== Tech Stack Chips (Sleek Architectural Dark) ===== */
       .tech-logo-pill {
         display: inline-flex !important;
         flex-direction: row !important;
         align-items: center !important;
-        gap: 10px !important;
-        padding: 10px 18px !important;
-        border-radius: 30px !important;
-        background: rgba(255, 255, 255, 0.05) !important;
-        border: 1px solid rgba(255, 255, 255, 0.12) !important;
-        color: #ffffff !important;
-        font-size: 0.88rem !important;
-        font-weight: 600 !important;
+        gap: 8px !important;
+        padding: 7px 12px !important;
+        border-radius: 6px !important;
+        background: rgba(255, 255, 255, 0.024) !important;
+        border: 1px solid rgba(255, 255, 255, 0.09) !important;
+        color: rgba(255, 255, 255, 0.88) !important;
+        font-size: 0.83rem !important;
+        font-weight: 500 !important;
         white-space: nowrap !important;
         flex-shrink: 0 !important;
-        transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1) !important;
+        transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease !important;
       }
       .tech-logo-pill img {
-        height: 22px !important;
-        width: 22px !important;
+        height: 18px !important;
+        width: 18px !important;
         object-fit: contain !important;
         flex-shrink: 0 !important;
-        transition: transform 0.3s ease !important;
+        transition: opacity 0.2s ease !important;
       }
       .tech-logo-pill:hover {
-        border-color: var(--accent) !important;
-        background: rgba(232, 85, 58, 0.15) !important;
+        border-color: rgba(232, 85, 58, 0.5) !important;
+        background: rgba(255, 255, 255, 0.05) !important;
         color: #ffffff !important;
-        transform: translateY(-3px) scale(1.03) !important;
-        box-shadow: 0 8px 24px rgba(232, 85, 58, 0.25) !important;
-      }
-      .tech-logo-pill:hover img {
-        transform: rotate(8deg) scale(1.2) !important;
       }
       .skill-card-modern {
-        transition: all 0.4s ease;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.022) 0%, rgba(255, 255, 255, 0.006) 100%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        border-radius: 8px !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+        transition: border-color 0.25s ease, background 0.25s ease !important;
       }
       .skill-card-modern:hover {
-        border-color: rgba(232,85,58,0.3) !important;
-        box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+        border-color: rgba(255, 255, 255, 0.22) !important;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%) !important;
       }
 
       /* ===== Mobile Responsiveness Improvements ===== */
@@ -384,20 +727,20 @@
       .skill-card p { font-size: 0.9rem; color: rgba(255,255,255,0.5); line-height: 1.6; position: relative; z-index: 1; }
       .skill-tag {
         display: inline-block;
-        padding: 4px 12px;
-        border-radius: 20px;
-        font-size: 0.75rem;
+        padding: 3px 9px;
+        border-radius: 4px;
+        font-size: 0.72rem;
         font-weight: 500;
-        margin: 3px;
-        border: 1px solid rgba(255,255,255,0.12);
-        color: rgba(255,255,255,0.7);
-        transition: all 0.3s ease;
+        margin: 2px;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        color: rgba(255, 255, 255, 0.62);
+        transition: border-color 0.2s ease, color 0.2s ease;
         position: relative; z-index: 1;
       }
       .skill-tag:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-        background: rgba(232,85,58,0.08);
+        border-color: rgba(232, 85, 58, 0.45);
+        color: #ffffff;
       }
 
       /* ===== Project Cards Enhanced ===== */
@@ -572,44 +915,64 @@
         background: var(--accent);
       }
 
-      /* ===== All Projects Grid ===== */
+      /* ===== All Projects Grid (Sleek Editorial) ===== */
       .all-projects-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-        gap: 24px;
+        gap: 18px;
       }
       .project-mini-card {
-        background: rgba(255,255,255,0.03);
-        border: 1px solid rgba(255,255,255,0.08);
-        border-radius: 16px;
-        padding: 28px;
-        transition: all 0.4s ease;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.022) 0%, rgba(255, 255, 255, 0.006) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 8px;
+        padding: 24px 26px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        transition: border-color 0.25s ease, background 0.25s ease;
       }
       .project-mini-card:hover {
-        border-color: rgba(232,85,58,0.25);
-        transform: translateY(-3px);
+        border-color: rgba(255, 255, 255, 0.22);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0%, rgba(255, 255, 255, 0.01) 100%);
       }
       .project-mini-card h4 {
-        font-size: 1.15rem;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.12rem;
         font-weight: 600;
         margin-bottom: 8px;
         color: #fff;
+        letter-spacing: -0.01em;
       }
       .project-mini-card p {
-        font-size: 0.85rem;
-        color: rgba(255,255,255,0.5);
-        line-height: 1.5;
-        margin-bottom: 16px;
+        font-size: 0.86rem;
+        color: rgba(255, 255, 255, 0.56);
+        line-height: 1.55;
+        margin-bottom: 14px;
+      }
+      .project-mini-card .project-live-badge {
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        font-size: 0.7rem !important;
+        letter-spacing: 0.08em;
+      }
+      .project-mini-card .project-live-badge.is-dev {
+        color: #fb923c !important;
+      }
+      .project-mini-card .project-live-badge.is-dev::before {
+        background: #fb923c !important;
+        box-shadow: none !important;
+        animation: none !important;
       }
       .project-mini-card .tech-badge {
         display: inline-block;
-        padding: 3px 10px;
-        border-radius: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
         font-size: 0.7rem;
         font-weight: 500;
-        border: 1px solid rgba(255,255,255,0.1);
-        color: rgba(255,255,255,0.6);
-        margin: 2px;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: rgba(255, 255, 255, 0.6);
+        margin: 2px 3px 2px 0;
       }
 
       /* ===== Floating Expandable Social Dock (Hidden until scroll, hover expand) ===== */
@@ -765,83 +1128,93 @@
         margin-bottom: 16px;
       }
 
-      /* ===== Certifications ===== */
-      .cert-card {
-        background: rgba(255,255,255,0.03);
-        border: 1px solid rgba(255,255,255,0.08);
-        border-radius: 16px;
-        padding: 32px;
-        height: 100%;
-        transition: all 0.4s ease;
+      /* ===== Certifications & Dark Editorial Surfaces ===== */
+      .cert-card,
+      #github .rounded-4,
+      #blog .blog-card {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.022) 0%, rgba(255, 255, 255, 0.006) 100%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        border-radius: 8px !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+        transition: border-color 0.25s ease, background 0.25s ease !important;
       }
-      .cert-card:hover {
-        border-color: rgba(232,85,58,0.3);
-        transform: translateY(-4px);
-        box-shadow: 0 20px 60px rgba(232,85,58,0.08);
+      .cert-card {
+        padding: 28px 30px;
+        height: 100%;
+      }
+      .cert-card:hover,
+      #github .rounded-4:hover,
+      #blog .blog-card:hover {
+        border-color: rgba(255, 255, 255, 0.22) !important;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0%, rgba(255, 255, 255, 0.01) 100%) !important;
+      }
+      #github .rounded-circle {
+        border-radius: 8px !important;
+        background: rgba(255, 255, 255, 0.03) !important;
+        border: 1px solid rgba(255, 255, 255, 0.09) !important;
       }
       .cert-card .cert-icon {
-        width: 48px; height: 48px;
-        border-radius: 12px;
-        background: rgba(232,85,58,0.12);
+        width: 44px; height: 44px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.09);
         display: flex;
         align-items: center;
         justify-content: center;
         color: var(--accent);
-        font-size: 1.4rem;
-        margin-bottom: 20px;
+        font-size: 1.35rem;
+        margin-bottom: 18px;
       }
       .cert-btn-primary {
         background: var(--accent);
         color: #fff !important;
         border: 1px solid var(--accent);
-        border-radius: 8px;
-        font-size: 0.82rem;
+        border-radius: 6px;
+        font-size: 0.8rem;
         font-weight: 600;
         padding: 8px 14px;
         text-decoration: none;
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        transition: all 0.3s ease;
+        transition: background 0.2s ease, border-color 0.2s ease;
       }
       .cert-btn-primary:hover {
         background: #d4442a;
         border-color: #d4442a;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 14px rgba(232,85,58,0.35);
       }
       .cert-btn-outline {
-        background: rgba(255,255,255,0.06);
-        color: #fff !important;
-        border: 1px solid rgba(255,255,255,0.15);
-        border-radius: 8px;
-        font-size: 0.82rem;
+        background: rgba(255, 255, 255, 0.03);
+        color: rgba(255, 255, 255, 0.85) !important;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 6px;
+        font-size: 0.8rem;
         font-weight: 600;
         padding: 8px 14px;
         text-decoration: none;
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        transition: all 0.3s ease;
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
       }
       .cert-btn-outline:hover {
-        background: rgba(255,255,255,0.12);
-        border-color: rgba(255,255,255,0.3);
-        transform: translateY(-2px);
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.28);
+        color: #ffffff !important;
       }
 
       /* ===== Achievements ===== */
       .achievement-card {
         text-align: center;
-        padding: 40px 24px;
-        border-radius: 16px;
-        background: rgba(0,0,0,0.02);
-        border: 1px solid rgba(0,0,0,0.06);
-        transition: all 0.4s ease;
+        padding: 36px 24px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.45);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        transition: border-color 0.25s ease, background 0.25s ease;
       }
       .achievement-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+        border-color: rgba(0, 0, 0, 0.22);
+        background: rgba(255, 255, 255, 0.72);
       }
       .achievement-number {
         font-size: 3rem;
@@ -1928,11 +2301,11 @@
                     <pre class="m-0" style="color: #c9d1d9; line-height: 1.7; overflow-x: auto;"><span style="color: #ff7b72;">class</span> <span style="color: #ffa657;">FullStackDeveloper</span>:
     <span style="color: #ff7b72;">def</span> <span style="color: #d2a8ff;">__init__</span>(<span style="color: #79c0ff;">self</span>):
         <span style="color: #79c0ff;">self</span>.name = <span style="color: #a5d6ff;">"Abdullah Ahmed Siddiqui"</span>
-        <span style="color: #79c0ff;">self</span>.role = <span style="color: #a5d6ff;">"Python Full Stack Developer"</span>
+        <span style="color: #79c0ff;">self</span>.role = <span style="color: #a5d6ff;">"Software Engineer"</span>
         <span style="color: #79c0ff;">self</span>.location = <span style="color: #a5d6ff;">"Pune, Maharashtra, India"</span>
         <span style="color: #79c0ff;">self</span>.education = <span style="color: #a5d6ff;">"B.Tech in CSE @ GECA"</span>
-        <span style="color: #79c0ff;">self</span>.status = <span style="color: #a5d6ff;">"Software Developer Intern @ Quartoloom Solutions"</span>
-        <span style="color: #79c0ff;">self</span>.core_stack = [<span style="color: #a5d6ff;">"Python"</span>, <span style="color: #a5d6ff;">"FastAPI"</span>, <span style="color: #a5d6ff;">"React"</span>, <span style="color: #a5d6ff;">"TypeScript"</span>]
+        <span style="color: #79c0ff;">self</span>.status = <span style="color: #a5d6ff;">"Software Engineer @ Quartoloom Solutions"</span>
+        <span style="color: #79c0ff;">self</span>.core_stack = [<span style="color: #a5d6ff;">"Python"</span>, <span style="color: #a5d6ff;">"Django"</span>, <span style="color: #a5d6ff;">"FastAPI"</span>, <span style="color: #a5d6ff;">"React"</span>, <span style="color: #a5d6ff;">"TypeScript"</span>, <span style="color: #a5d6ff;">"SQL"</span>]
         <span style="color: #79c0ff;">self</span>.hobbies = [
             <span style="color: #a5d6ff;">"Playing Football"</span>,
             <span style="color: #a5d6ff;">"Watching Anime's / Reading Manga's"</span>,
@@ -1955,7 +2328,7 @@
                   <div class="about-three-right" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
                     <div>
                       <p class="tw-text-xl tw-mb-8" style="line-height: 1.8;">
-                        Hi, I'm <strong>Abdullah Ahmed Siddiqui</strong>, a Python full-stack developer with a B.Tech in Computer Science & Engineering from Government College of Engineering (GECA), Chh. Sambhajinagar. Currently interning as a Software Developer at <strong>Quartoloom Solutions</strong>.
+                        Hi, I'm <strong>Abdullah Ahmed Siddiqui</strong>, a Software Engineer &amp; Python full-stack developer with a B.Tech in Computer Science &amp; Engineering from Government College of Engineering (GECA), Chh. Sambhajinagar. Currently working as a Software Engineer at <strong>Quartoloom Solutions</strong>.
                       </p>
                       <p class="tw-text-xl tw-mb-8" style="line-height: 1.8;">
                         I specialize in transforming ideas into scalable, production-ready software — from AI-powered systems and real-time applications to robust REST APIs and modern web interfaces.
@@ -2027,9 +2400,11 @@
                     <span class="tech-logo-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" height="20" alt="React" /> React</span>
                     <span class="tech-logo-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" height="20" alt="TypeScript" /> TypeScript</span>
                     <span class="tech-logo-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" height="20" alt="JavaScript" /> JavaScript</span>
+                    <span class="tech-logo-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg" height="20" alt="Vite" /> Vite</span>
                     <span class="tech-logo-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" height="20" alt="HTML5" /> HTML5</span>
                     <span class="tech-logo-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" height="20" alt="CSS3" /> CSS3</span>
                     <span class="tech-logo-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" height="20" alt="Tailwind CSS" /> Tailwind CSS</span>
+                    <span class="tech-logo-pill"><i class="ph ph-map-trifold" style="color: #34D399;"></i> Leaflet.js</span>
                   </div>
                 </div>
               </div>
@@ -2046,6 +2421,7 @@
                   </div>
                   <div class="d-flex flex-wrap gap-2">
                     <span class="tech-logo-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" height="20" alt="FastAPI" /> FastAPI</span>
+                    <span class="tech-logo-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" height="20" alt="Django" style="filter: brightness(0) saturate(100%) invert(68%) sepia(35%) saturate(580%) hue-rotate(103deg) brightness(95%) contrast(92%);" /> Django</span>
                     <span class="tech-logo-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg" height="20" alt="Flask" /> Flask</span>
                     <span class="tech-logo-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" height="20" alt="Node.js" /> Node.js</span>
                     <span class="tech-logo-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" height="20" alt="Express" /> Express</span>
@@ -2066,6 +2442,10 @@
                     </div>
                   </div>
                   <div class="d-flex flex-wrap gap-2">
+                    <span class="tech-logo-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" height="20" alt="Microsoft SQL Server" /> SQL Server (MSSQL)</span>
+                    <span class="tech-logo-pill"><i class="ph ph-database" style="color: #60A5FA;"></i> SQL</span>
+                    <span class="tech-logo-pill"><i class="ph ph-table" style="color: #F59E0B;"></i> SSMS</span>
+                    <span class="tech-logo-pill"><i class="ph ph-flow-arrow" style="color: #34D399;"></i> SSIS</span>
                     <span class="tech-logo-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" height="20" alt="PostgreSQL" /> PostgreSQL</span>
                     <span class="tech-logo-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" height="20" alt="MySQL" /> MySQL</span>
                     <span class="tech-logo-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" height="20" alt="MongoDB" /> MongoDB</span>
@@ -2089,11 +2469,14 @@
                     <span class="tech-logo-pill"><i class="ph ph-sparkle" style="color: #D97706;"></i> Claude / Anthropic API</span>
                     <span class="tech-logo-pill"><i class="ph ph-chat-centered-text" style="color: #60A5FA;"></i> Prompt Engineering</span>
                     <span class="tech-logo-pill"><i class="ph ph-wrench" style="color: #34D399;"></i> Tool Use</span>
+                    <span class="tech-logo-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-plain.svg" height="20" alt="Visual Studio" style="filter: brightness(1.7);" /> Visual Studio</span>
                     <span class="tech-logo-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" height="20" alt="Git" /> Git & GitHub</span>
                     <span class="tech-logo-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/githubactions/githubactions-original.svg" height="20" alt="GitHub Actions" /> GitHub Actions</span>
                     <span class="tech-logo-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" height="20" alt="OpenCV" /> OpenCV</span>
                     <span class="tech-logo-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytest/pytest-original.svg" height="20" alt="pytest" /> pytest</span>
                     <span class="tech-logo-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" height="20" alt="Postman" /> Postman</span>
+                    <span class="tech-logo-pill"><i class="ph ph-flask" style="color: #34D399;"></i> Katalon Studio</span>
+                    <span class="tech-logo-pill"><i class="ph ph-plugs-connected" style="color: #FFB347;"></i> API Testing</span>
                     <span class="tech-logo-pill"><i class="ph ph-tree-structure" style="color: var(--accent);"></i> A* Pathfinding</span>
                   </div>
                 </div>
@@ -2283,110 +2666,64 @@
                   <span class="section-label d-inline-flex" style="color: var(--accent);">Venture & Background</span>
                   <h2 class="tw-text-15 text-white tw-itm-title tw-itm-anim">Experience & Education</h2>
                 </div>
-                <div class="feature-three-wrapper">
+                <div id="experience-timeline" class="exp-timeline-wrap" aria-label="Work experience timeline"></div>
 
-                  <!-- 1. Quartoloom Solutions Internship -->
-                  <div class="feature-three-single current" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
-                    <div class="feature-three-item d-flex justify-content-between align-items-center flex-nowrap tw-gap-4">
-                      <div class="feature-three-left d-flex align-items-center flex-grow-1 tw-gap-4">
-                        <div class="d-flex align-items-center tw-gap-3" style="min-width: 220px; flex-shrink: 0;">
-                          <img src="assets/images/quartoloom-logo.png" alt="Quartoloom Solutions Logo" style="width: 38px; height: 38px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); object-fit: cover; background: #ffffff;" />
-                          <div>
-                            <span class="feature-three-text tw-text-605 fw-bold text-white d-block lh-1">Quartoloom</span>
-                            <span style="font-size: 0.68rem; letter-spacing: 0.08em; color: var(--accent);" class="fw-semibold text-uppercase">Solutions</span>
+                <div class="exp-education-wrap">
+                  <div class="exp-subsection-heading">Education</div>
+                  <div class="feature-three-wrapper">
+
+                    <!-- 1. B.Tech GECA -->
+                    <div class="feature-three-single" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                      <div class="feature-three-item d-flex justify-content-between align-items-center flex-nowrap tw-gap-4">
+                        <div class="feature-three-left d-flex align-items-center flex-grow-1 tw-gap-4">
+                          <div class="d-flex align-items-center tw-gap-3" style="min-width: 220px; flex-shrink: 0;">
+                            <img src="assets/images/geca-logo.png" alt="GECA Logo" style="width: 38px; height: 38px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); object-fit: cover; background: #ffffff;" />
+                            <div>
+                              <span class="feature-three-text tw-text-605 fw-bold text-white d-block lh-1">GECA</span>
+                              <span style="font-size: 0.68rem; letter-spacing: 0.08em; color: var(--accent);" class="fw-semibold text-uppercase">Aurangabad</span>
+                            </div>
                           </div>
+                          <div class="flex-grow-1"><span class="feature-three-text tw-text-605 fw-medium text-white-50 d-inline-block">B.Tech in Computer Science & Engineering (CGPA: 6.601) &bull; Govt. College of Engg. Aurangabad</span></div>
                         </div>
-                        <div class="flex-grow-1"><span class="feature-three-text tw-text-605 fw-medium text-white-50 d-inline-block">Software Developer Intern &bull; QA processes, automation testing with Katalon Studio, SQL, and backend/frontend engineering.</span></div>
+                        <div class="text-end ms-auto" style="white-space: nowrap; min-width: 140px; flex-shrink: 0;"><span class="feature-three-text tw-text-605 fw-medium text-white d-inline-block">2022 &bull; 2026</span></div>
                       </div>
-                      <div class="text-end ms-auto" style="white-space: nowrap; min-width: 140px; flex-shrink: 0;"><span class="feature-three-text tw-text-605 fw-medium text-white d-inline-block">Aug 2026 &bull; Present</span></div>
                     </div>
-                  </div>
 
-                  <!-- 2. AyeBeesTech -->
-                  <div class="feature-three-single" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="150">
-                    <div class="feature-three-item d-flex justify-content-between align-items-center flex-nowrap tw-gap-4">
-                      <div class="feature-three-left d-flex align-items-center flex-grow-1 tw-gap-4">
-                        <div class="d-flex align-items-center tw-gap-3" style="min-width: 220px; flex-shrink: 0;">
-                          <img src="assets/images/ayebeestech-dark.jpg" alt="AyeBeesTech Logo" style="width: 38px; height: 38px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); object-fit: cover;" />
-                          <div>
-                            <span class="feature-three-text tw-text-605 fw-bold text-white d-block lh-1">AyeBeesTech</span>
-                            <span style="font-size: 0.68rem; letter-spacing: 0.08em; color: var(--accent);" class="fw-semibold text-uppercase">Studio</span>
+                    <!-- 2. Class 12th HSC + MHT CET -->
+                    <div class="feature-three-single" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                      <div class="feature-three-item d-flex justify-content-between align-items-center flex-nowrap tw-gap-4">
+                        <div class="feature-three-left d-flex align-items-center flex-grow-1 tw-gap-4">
+                          <div class="d-flex align-items-center tw-gap-3" style="min-width: 220px; flex-shrink: 0;">
+                            <img src="assets/images/sarosh_logo.png" alt="Sarosh Jr. College Logo" style="width: 38px; height: 38px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); object-fit: contain; background: #ffffff; padding: 2px;" />
+                            <div>
+                              <span class="feature-three-text tw-text-605 fw-bold text-white d-block lh-1">Sarosh Jr.</span>
+                              <span style="font-size: 0.68rem; letter-spacing: 0.08em; color: var(--accent);" class="fw-semibold text-uppercase">College</span>
+                            </div>
                           </div>
+                          <div class="flex-grow-1"><span class="feature-three-text tw-text-605 fw-medium text-white-50 d-inline-block">Class 12th HSC (81%) &bull; MHT-CET 97.78 Percentile (PCM 2022)</span></div>
                         </div>
-                        <div class="flex-grow-1"><span class="feature-three-text tw-text-605 fw-medium text-white-50 d-inline-block">Founded and ran AyeBeesTech, a web & software solutions studio for businesses & startups &bull; <a href="https://www.linkedin.com/company/ayebeestech" target="_blank" style="color: var(--accent); text-decoration: underline;">AyeBeesTech LinkedIn ↗</a></span></div>
+                        <div class="text-end ms-auto" style="white-space: nowrap; min-width: 140px; flex-shrink: 0;"><span class="feature-three-text tw-text-605 fw-medium text-white d-inline-block">2022</span></div>
                       </div>
-                      <div class="text-end ms-auto" style="white-space: nowrap; min-width: 140px; flex-shrink: 0;"><span class="feature-three-text tw-text-605 fw-medium text-white d-inline-block">Jan 2026 &bull; Aug 2026</span></div>
                     </div>
-                  </div>
 
-                  <!-- 3. Web Development Internship (Amdox Technologies) -->
-                  <div class="feature-three-single" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="180">
-                    <div class="feature-three-item d-flex justify-content-between align-items-center flex-nowrap tw-gap-4">
-                      <div class="feature-three-left d-flex align-items-center flex-grow-1 tw-gap-4">
-                        <div class="d-flex align-items-center tw-gap-3" style="min-width: 220px; flex-shrink: 0;">
-                          <img src="assets/images/amdox_logo.png" alt="Amdox Technologies Logo" style="width: 38px; height: 38px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); object-fit: cover; background: #ffffff;" />
-                          <div>
-                            <span class="feature-three-text tw-text-605 fw-bold text-white d-block lh-1">Amdox</span>
-                            <span style="font-size: 0.68rem; letter-spacing: 0.08em; color: var(--accent);" class="fw-semibold text-uppercase">Technologies</span>
+                    <!-- 3. Class 10th SSC -->
+                    <div class="feature-three-single" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+                      <div class="feature-three-item d-flex justify-content-between align-items-center flex-nowrap tw-gap-4">
+                        <div class="feature-three-left d-flex align-items-center flex-grow-1 tw-gap-4">
+                          <div class="d-flex align-items-center tw-gap-3" style="min-width: 220px; flex-shrink: 0;">
+                            <img src="assets/images/everest_logo.png" alt="Everest Group of Schools Logo" style="width: 38px; height: 38px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); object-fit: contain; background: #ffffff; padding: 2px;" />
+                            <div>
+                              <span class="feature-three-text tw-text-605 fw-bold text-white d-block lh-1">Everest</span>
+                              <span style="font-size: 0.68rem; letter-spacing: 0.08em; color: var(--accent);" class="fw-semibold text-uppercase">Group of Schools</span>
+                            </div>
                           </div>
+                          <div class="flex-grow-1"><span class="feature-three-text tw-text-605 fw-medium text-white-50 d-inline-block">Class 10th SSC &bull; 88.4% (Everest Group of Schools, CBSE)</span></div>
                         </div>
-                        <div class="flex-grow-1"><span class="feature-three-text tw-text-605 fw-medium text-white-50 d-inline-block">Web Developer Intern (Remote) &bull; Contributed to an AI-powered cloud ERP suite by building React UI components, integrating backend APIs, and performing functional & regression testing.</span></div>
+                        <div class="text-end ms-auto" style="white-space: nowrap; min-width: 140px; flex-shrink: 0;"><span class="feature-three-text tw-text-605 fw-medium text-white d-inline-block">2020</span></div>
                       </div>
-                      <div class="text-end ms-auto" style="white-space: nowrap; min-width: 140px; flex-shrink: 0;"><span class="feature-three-text tw-text-605 fw-medium text-white d-inline-block">Apr 2026 &bull; Jul 2026</span></div>
                     </div>
-                  </div>
 
-                  <!-- 4. B.Tech GECA -->
-                  <div class="feature-three-single" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
-                    <div class="feature-three-item d-flex justify-content-between align-items-center flex-nowrap tw-gap-4">
-                      <div class="feature-three-left d-flex align-items-center flex-grow-1 tw-gap-4">
-                        <div class="d-flex align-items-center tw-gap-3" style="min-width: 220px; flex-shrink: 0;">
-                          <img src="assets/images/geca-logo.png" alt="GECA Logo" style="width: 38px; height: 38px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); object-fit: cover; background: #ffffff;" />
-                          <div>
-                            <span class="feature-three-text tw-text-605 fw-bold text-white d-block lh-1">GECA</span>
-                            <span style="font-size: 0.68rem; letter-spacing: 0.08em; color: var(--accent);" class="fw-semibold text-uppercase">Aurangabad</span>
-                          </div>
-                        </div>
-                        <div class="flex-grow-1"><span class="feature-three-text tw-text-605 fw-medium text-white-50 d-inline-block">B.Tech in Computer Science & Engineering (CGPA: 6.601) &bull; Govt. College of Engg. Aurangabad</span></div>
-                      </div>
-                      <div class="text-end ms-auto" style="white-space: nowrap; min-width: 140px; flex-shrink: 0;"><span class="feature-three-text tw-text-605 fw-medium text-white d-inline-block">2022 &bull; 2026</span></div>
-                    </div>
                   </div>
-
-                  <!-- 5. Class 12th HSC + MHT CET -->
-                  <div class="feature-three-single" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
-                    <div class="feature-three-item d-flex justify-content-between align-items-center flex-nowrap tw-gap-4">
-                      <div class="feature-three-left d-flex align-items-center flex-grow-1 tw-gap-4">
-                        <div class="d-flex align-items-center tw-gap-3" style="min-width: 220px; flex-shrink: 0;">
-                          <img src="assets/images/sarosh_logo.png" alt="Sarosh Jr. College Logo" style="width: 38px; height: 38px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); object-fit: contain; background: #ffffff; padding: 2px;" />
-                          <div>
-                            <span class="feature-three-text tw-text-605 fw-bold text-white d-block lh-1">Sarosh Jr.</span>
-                            <span style="font-size: 0.68rem; letter-spacing: 0.08em; color: var(--accent);" class="fw-semibold text-uppercase">College</span>
-                          </div>
-                        </div>
-                        <div class="flex-grow-1"><span class="feature-three-text tw-text-605 fw-medium text-white-50 d-inline-block">Class 12th HSC (81%) &bull; MHT-CET 97.78 Percentile (PCM 2022)</span></div>
-                      </div>
-                      <div class="text-end ms-auto" style="white-space: nowrap; min-width: 140px; flex-shrink: 0;"><span class="feature-three-text tw-text-605 fw-medium text-white d-inline-block">2022</span></div>
-                    </div>
-                  </div>
-
-                  <!-- 6. Class 10th SSC -->
-                  <div class="feature-three-single" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
-                    <div class="feature-three-item d-flex justify-content-between align-items-center flex-nowrap tw-gap-4">
-                      <div class="feature-three-left d-flex align-items-center flex-grow-1 tw-gap-4">
-                        <div class="d-flex align-items-center tw-gap-3" style="min-width: 220px; flex-shrink: 0;">
-                          <img src="assets/images/everest_logo.png" alt="Everest Group of Schools Logo" style="width: 38px; height: 38px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); object-fit: contain; background: #ffffff; padding: 2px;" />
-                          <div>
-                            <span class="feature-three-text tw-text-605 fw-bold text-white d-block lh-1">Everest</span>
-                            <span style="font-size: 0.68rem; letter-spacing: 0.08em; color: var(--accent);" class="fw-semibold text-uppercase">Group of Schools</span>
-                          </div>
-                        </div>
-                        <div class="flex-grow-1"><span class="feature-three-text tw-text-605 fw-medium text-white-50 d-inline-block">Class 10th SSC &bull; 88.4% (Everest Group of Schools, CBSE)</span></div>
-                      </div>
-                      <div class="text-end ms-auto" style="white-space: nowrap; min-width: 140px; flex-shrink: 0;"><span class="feature-three-text tw-text-605 fw-medium text-white d-inline-block">2020</span></div>
-                    </div>
-                  </div>
-
                 </div>
               </div>
             </div>
@@ -2428,7 +2765,7 @@
                   <a href="https://buildflow-erp.vercel.app" target="_blank" style="color: var(--accent); font-size: 1.2rem;"><i class="ph ph-arrow-up-right"></i></a>
                 </div>
                 <p>Enterprise resource planning system for construction project management & expense tracking.</p>
-                <div class="mb-2"><span class="project-live-badge" style="font-size: 0.65rem; background: #e65100; color: #fff;">In Active Development</span></div>
+                <div class="mb-2"><span class="project-live-badge is-dev" style="font-size: 0.65rem;">In Active Development</span></div>
                 <div><span class="tech-badge">TypeScript</span><span class="tech-badge">Full Stack</span><span class="tech-badge">ERP</span></div>
               </div>
 
@@ -2841,7 +3178,7 @@
                     </div>
                     <div>
                       <h5 class="text-white fw-bold m-0 text-uppercase" style="font-family: 'Space Grotesk', sans-serif; font-size: 0.98rem; letter-spacing: 0.04em;">Abdullah Ahmed Siddiqui</h5>
-                      <span class="d-block text-white-50 mb-3" style="font-size: 0.78rem;">Software Developer Intern &bull; Quartoloom</span>
+                      <span class="d-block text-white-50 mb-3" style="font-size: 0.78rem;">Software Engineer &bull; Quartoloom Solutions</span>
                       <div class="d-flex align-items-center gap-2">
                         <a href="https://github.com/absid10" target="_blank" class="contact-social-mini-btn" title="GitHub">
                           <i class="ph ph-github-logo"></i>
@@ -2944,6 +3281,8 @@
     <script src="assets/js/purecounter.js"></script>
     <script src="assets/js/jquery.marquee.min.js"></script>
     <script src="assets/js/phosphor-icon.js"></script>
+    <!-- Experience Timeline Data -->
+    <script src="assets/js/experience-data.js"></script>
     <!-- GSAP -->
     <script src="assets/js/gsap/gsap.js"></script>
     <script src="assets/js/gsap/gsap-scroll-to-plugin.js"></script>
@@ -3083,7 +3422,7 @@
           <p class="text-white-50 mb-2" style="font-size: 0.85rem;">siddiquiabdullahahmed75@gmail.com</p>
           <div class="d-inline-flex align-items-center justify-content-center px-3 py-2 rounded-pill bg-success-subtle text-success border border-success-subtle text-wrap text-center" style="font-size: 0.76rem; font-weight: 600; line-height: 1.4; max-width: 100%; gap: 6px;">
             <span style="width: 7px; height: 7px; border-radius: 50%; background: #22c55e; flex-shrink: 0; box-shadow: 0 0 8px #22c55e;"></span>
-            <span>Software Developer Intern @ Quartoloom Solutions</span>
+            <span>Software Engineer @ Quartoloom Solutions</span>
           </div>
         
           <div class="d-flex flex-column gap-2 my-3">
@@ -3108,7 +3447,7 @@
           </div>
 
           <div class="text-center mt-3 pt-2" style="border-top: 1px solid rgba(255,255,255,0.08);">
-            <small style="color: rgba(255,255,255,0.4); font-size: 0.75rem;">GECA B.Tech CSE &bull; Software Developer Intern @ Quartoloom Solutions</small>
+            <small style="color: rgba(255,255,255,0.4); font-size: 0.75rem;">GECA B.Tech CSE &bull; Software Engineer @ Quartoloom Solutions</small>
           </div>
         </div>
       </div>
